@@ -13,7 +13,7 @@
 #define PORT_RTOS_H
 
 /** Includes **/
-#include "../../error_types.h"
+#include "error_types.h"
 #include "stdint.h"
 
 /** Defines **/
@@ -37,18 +37,18 @@ typedef void (*task_prototype_t)(void *);
  *  @param timeout [in] time to wait for operation
  *  @return status_t status
  */
-status_t port_lock_resource(locktype_t lock, uint32_t timeout);
+status_t lock_resource(locktype_t lock, uint32_t timeout);
 
 /** @brief unlock resource - give the semaphore
  *  @param lock [in] void pointer to lock handle
  *  @return status_t status
  */
-status_t port_unlock_resource(locktype_t lock);
+status_t unlock_resource(locktype_t lock);
 
 /**
  *  @brief creates a static queue
  **/
-queuetype_t port_queue_create(uint32_t num_items, uint32_t item_size, stacktype_t queue_buffer);
+queuetype_t queue_create(uint32_t num_items, uint32_t item_size, stacktype_t queue_buffer);
 
 /** @brief get an item from the queue
  *         the user is responsible for correct item sizing
@@ -57,7 +57,7 @@ queuetype_t port_queue_create(uint32_t num_items, uint32_t item_size, stacktype_
  *  @param timeout [in] time to wait for operation
  *  @return status_t status
  */
-status_t port_queue_get(queuetype_t queue, uint8_t *const buffer, uint32_t timeout);
+status_t queue_get(queuetype_t queue, uint8_t *const buffer, uint32_t timeout);
 
 /** @brief put an item into the queue
  *         the user is responsible for correct item sizing
@@ -66,14 +66,14 @@ status_t port_queue_get(queuetype_t queue, uint8_t *const buffer, uint32_t timeo
  *  @param timeout [in] time to wait for operation
  *  @return status_t status
  */
-status_t port_queue_put(queuetype_t queue, const uint8_t *const buffer, uint32_t timeout);
+status_t queue_put(queuetype_t queue, const uint8_t *const buffer, uint32_t timeout);
 
 /** @brief get the current queue length
  *  @param queue [in] void pointer to queue handle
  *  @param len [out] length of the queue - 0 if error
  *  @return status_t status
  */
-status_t port_queue_get_len(queuetype_t queue, uint32_t *const len);
+status_t queue_len(queuetype_t queue, uint32_t *const len);
 
 /** @brief send a notification to a task
  *  @param task [in] void pointer to task handle
@@ -81,7 +81,7 @@ status_t port_queue_get_len(queuetype_t queue, uint32_t *const len);
  *  @param notify_type [in] type of notification to send
  *  @return status_t status
  */
-status_t port_task_notify(tasktype_t task, const uint32_t notify_value, const uint32_t notify_type);
+status_t task_notify(tasktype_t task, const uint32_t notify_value, const uint32_t notify_type);
 
 /** @brief Dispatch a message to a task
  *         For multi-option processing, eg.
@@ -91,13 +91,13 @@ status_t port_task_notify(tasktype_t task, const uint32_t notify_value, const ui
  *         @ exit: length sent
  *  @return status_t status
  */
-status_t port_task_dispatch_message(
+status_t task_dispatch_message(
     tasktype_t task,
     const void *const msg,
     uint32_t *const length,
     const uint32_t timeout);
 
-tasktype_t port_task_create(
+tasktype_t task_create(
     task_prototype_t task,
     const char *taskname,
     const uint32_t stacksize,

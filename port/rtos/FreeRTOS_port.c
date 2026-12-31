@@ -23,39 +23,39 @@
 
 /** Public Functions **/
 
-status_t port_lock_resource(locktype_t lock, uint32_t timeout)
+status_t lock_resource(locktype_t lock, uint32_t timeout)
 {
     return xSemaphoreTake(lock, timeout);
 }
 
-status_t port_unlock_resource(locktype_t lock)
+status_t unlock_resource(locktype_t lock)
 {
     return xSemaphoreGive(lock);
 }
 
 
-status_t port_queue_get(queuetype_t queue, uint8_t *const buffer, uint32_t timeout)
+status_t queue_get(queuetype_t queue, uint8_t *const buffer, uint32_t timeout)
 {
     return xQueueReceive(queue, buffer, timeout);
 }
 
-status_t port_queue_put(queuetype_t queue, const uint8_t *const buffer, uint32_t timeout)
+status_t queue_put(queuetype_t queue, const uint8_t *const buffer, uint32_t timeout)
 {
     return xQueueSend(queue, buffer, timeout);
 }
 
-status_t port_queue_get_len(queuetype_t queue, uint32_t *const len)
+status_t queue_get_len(queuetype_t queue, uint32_t *const len)
 {
     *len = uxQueueMessagesWaiting(queue);
     return STATUS_OK;
 }
 
-status_t port_task_notify(tasktype_t task, const uint32_t notify_value, const uint32_t notify_type)
+status_t task_notify(tasktype_t task, const uint32_t notify_value, const uint32_t notify_type)
 {
     return xTaskNotify(task, notify_value, notify_type);
 }
 
-status_t port_task_dispatch_message(
+status_t task_dispatch_message(
     tasktype_t task,
     const void *const msg,
     uint32_t *const length,
@@ -64,7 +64,7 @@ status_t port_task_dispatch_message(
     return STATUS_NOT_IMPLEMENTED;
 }
 
-tasktype_t port_task_create(
+tasktype_t task_create(
     task_prototype_t task,
     const char *taskname,
     const uint32_t stacksize,
